@@ -1,0 +1,60 @@
+<div
+  class="modal fade"
+  id="updateServiceRequestModal"
+  tabindex="-1"
+  aria-labelledby="updateServiceRequestModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="updateServiceRequestModalLabel">Update Service Request</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+          (click)="onCancel()"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="statusSelect" class="form-label">Status</label>
+          <select
+            class="form-select"
+            id="statusSelect"
+            [(ngModel)]="selectedStatus"
+            name="selectedStatus"
+          >
+            <option value="Open">Open</option>
+            <option value="InProgress">InProgress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="assignedUserInput" class="form-label">Assign to User ID</label>
+          <input
+            type="number"
+            class="form-control"
+            id="assignedUserInput"
+            [(ngModel)]="assignedToUserId"
+            name="assignedToUserId"
+            placeholder="Enter User ID for assignment"
+          />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-bs-dismiss="modal"
+          (click)="onCancel()"
+        >
+          Cancel
+        </button>
+        <button type="button" class="btn btn-primary" (click)="onUpdate()">Update</button>
+      </div>
+    </div>
+  </div>
+</div>
